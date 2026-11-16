@@ -1,127 +1,71 @@
-import Link from "next/link";
+import Image from "next/image";
+import styles from "./craft.module.css";
 
 export const metadata = {
-  title: "Chili, Considered. | Our Craft | San San",
-  description: "Explore the ingredients, traditions, and thoughtful techniques behind San San's Chongqing-inspired chili flavors.",
+  title: "Our Craft | San San",
+  description: "From three distinct chilies to the everyday table, discover the ingredients and Chongqing techniques behind San San chili sauce.",
 };
-
-const chapters = [
-  {
-    number: "01",
-    title: "Every Chili Has a Character",
-    subtitle: "An ingredient is never just an ingredient.",
-    description: "Some chilies bring a warm, rounded fragrance. Others taste bright, smoky, or deeply savory. We look beyond a single heat level to understand the aroma, texture, and personality each one brings to food.",
-    image: "/editorial/chapter-01-chili-character.webp",
-    alt: "Sichuan peppercorns selected for their distinctive fragrance",
-  },
-  {
-    number: "02",
-    title: "The Details Make the Difference",
-    subtitle: "Flavor is shaped by the way we cook.",
-    description: "Roasting green chilies changes their character. Infusing aromatics into oil builds fragrance. Balancing ingredients gives each flavor room to shine. These are the thoughtful choices we keep learning from and refining.",
-    image: "/editorial/chapter-02-roasted-green-chili.webp",
-    alt: "Chilies, garlic, peppercorns and other ingredients used in cooking",
-  },
-  {
-    number: "03",
-    title: "Made for Your Table",
-    subtitle: "A little more flavor, every day.",
-    description: "Our inspiration comes from family cooking in Chongqing, where a good sauce could make a simple meal memorable. That spirit is what we hope to share: a spoonful that makes eggs, noodles, vegetables, or a family dinner feel special.",
-    image: "/editorial/chapter-03-chili-noodles.webp",
-    alt: "Noodles served with chili sauce as everyday meal inspiration",
-  },
-];
-
-const journal = [
-  {
-    label: "CHILI / FLAVOR",
-    title: "Not All Heat Tastes the Same",
-    description: "A look at the aromas and flavors that make different chilies distinctive.",
-  },
-  {
-    label: "TECHNIQUE / ROASTING",
-    title: "Why Roast Green Chilies?",
-    description: "How roasting changes aroma, texture, and the character of a sauce.",
-  },
-  {
-    label: "INGREDIENTS / SICHUAN",
-    title: "Chili and Sichuan Peppercorn: Two Different Stories",
-    description: "Understanding the contrast between chili heat and Sichuan peppercorn's citrusy, tingling character.",
-  },
-];
 
 export default function CraftPage() {
   return (
-    <main className="min-h-screen bg-[#f6f0e6] text-[#251e19]">
-      <section className="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
-        <p className="text-xs uppercase tracking-[.24em] text-[#a33d2b]">San San / Our Craft</p>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-20">
-          <div>
-            <h1 className="font-display text-5xl leading-[1.06] sm:text-7xl">Chili,<br />Considered.</h1>
-            <p className="mt-7 max-w-2xl font-display text-xl leading-relaxed text-[#51483f] sm:text-2xl">
-              There’s more to chili than heat.
+    <article className={styles.craft} aria-labelledby="craft-title">
+      <header className={styles.intro}>
+        <p className={styles.eyebrow}>Our Craft</p>
+        <h1 id="craft-title">Chili, Considered.</h1>
+      </header>
+
+      <div className={styles.chapters}>
+        <section className={`${styles.chapter} ${styles.chilies}`} aria-labelledby="craft-chilies">
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Chapter 01</p>
+            <h2 id="craft-chilies">Every Chili Has Its Own Character</h2>
+          </div>
+          <div className={styles.blend}>
+            <p>We blend three distinct chilies for a balance of color, fragrance, and heat that builds with each bite.</p>
+            <ul>
+              <li><strong>Erjingtiao</strong> (<span lang="zh">二荆条</span>) brings vibrant color and aroma.</li>
+              <li><strong>Xinyidai</strong> (<span lang="zh">新一代</span>) adds complex, fragrant heat.</li>
+              <li><strong>Zidantou</strong> (<span lang="zh">子弹头</span>) gives the blend a layered, lasting heat.</li>
+            </ul>
+          </div>
+          <Image className={styles.photo} src="/craft/chilies.jpg" alt="Three groups of glossy red and green chilies on a stone work surface" width={714} height={217} unoptimized preload />
+        </section>
+
+        <section className={`${styles.chapter} ${styles.imageFirst} ${styles.process}`} aria-labelledby="craft-process">
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Chapter 02</p>
+            <h2 id="craft-process">Pounded and Charred</h2>
+            <p className={styles.description}>
+              Two traditional Chongqing techniques bring out different sides of a chili. Pounding (<span lang="zh">舂</span>) in a stone mortar releases its aroma and leaves a coarse texture. Charring (<span lang="zh">烧</span>) over a flame blisters the skin and brings out smoky depth and natural sweetness.
             </p>
           </div>
-          <div className="border-t border-[#b8a89a] pt-6">
-            <p className="max-w-lg text-base leading-8 text-[#65594e]">
-              Every chili has its own character. Rooted in Chongqing’s rich food traditions, we explore how aroma, texture, thoughtful ingredients, and careful techniques come together. Because great chili isn’t simply about turning up the heat. It’s about bringing out the flavor.
+          <Image className={styles.photo} src="/craft/pounded-and-charred.jpg" alt="Green chilies crushed in a stone mortar beside blistered green chilies smoking over a grill" width={939} height={229} unoptimized />
+        </section>
+
+        <section className={`${styles.chapter} ${styles.ingredients}`} aria-labelledby="craft-ingredients">
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Chapter 03</p>
+            <h2 id="craft-ingredients">Thoughtful Ingredients</h2>
+            <p className={styles.description}>
+              We choose Sichuan peppercorns for their bright tingle, star anise, cassia, and bay leaves for warmth, and garlic and ginger for fragrance. Olive oil carries these flavors so the chilies still come through.
             </p>
           </div>
-        </div>
-      </section>
+          <Image className={styles.photo} src="/craft/ingredients.jpg" alt="Olive oil, garlic, ginger, Sichuan peppercorns, star anise, bay leaves, cassia, and chili flakes on linen" width={1102} height={219} unoptimized />
+        </section>
 
-      <section className="border-y border-[#ddd1c3] bg-[#eee5d9]">
-        <div className="mx-auto max-w-7xl px-6 pb-5 pt-16 sm:px-8 sm:pt-24">
-          <p className="text-xs uppercase tracking-[.24em] text-[#a33d2b]">Three chapters / Our approach</p>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">Good flavor begins with curiosity.</h2>
-          <p className="mt-5 max-w-2xl leading-8 text-[#65594e]">We grew up with these flavors. We still find something new to appreciate in every ingredient and every meal.</p>
-        </div>
-        <div className="mx-auto max-w-7xl px-6 pb-16 sm:px-8 sm:pb-24">
-          {chapters.map((chapter, index) => (
-            <article key={chapter.number} className="grid gap-8 border-t border-[#cbbbab] py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-16">
-              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <div className="aspect-[4/3] overflow-hidden bg-[#d9ccbc]">
-                  <img src={chapter.image} alt={chapter.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                </div>
-              </div>
-              <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                <p className="text-xs uppercase tracking-[.22em] text-[#a33d2b]">Chapter {chapter.number}</p>
-                <h3 className="mt-5 max-w-xl font-display text-4xl leading-tight sm:text-5xl">{chapter.title}</h3>
-                <p className="mt-6 font-display text-xl italic text-[#68574b]">{chapter.subtitle}</p>
-                <p className="mt-5 max-w-lg text-base leading-8 text-[#65594e]">{chapter.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24">
-        <p className="text-xs uppercase tracking-[.24em] text-[#a33d2b]">Beyond the Heat / The San San Journal</p>
-        <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-display text-4xl sm:text-5xl">There is always more to discover.</h2>
-          <p className="max-w-sm leading-7 text-[#65594e]">Our ongoing exploration of chili, ingredients, and the craft of building flavor. Longer stories and guides are in development.</p>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {journal.map((entry) => (
-            <article key={entry.title} className="flex min-h-64 flex-col border border-[#d8cbbd] p-7 sm:p-8">
-              <p className="text-[11px] uppercase tracking-[.18em] text-[#a33d2b]">{entry.label}</p>
-              <h3 className="mt-8 font-display text-2xl leading-snug">{entry.title}</h3>
-              <p className="mt-4 leading-7 text-[#65594e]">{entry.description}</p>
-              <p className="mt-auto pt-7 text-xs uppercase tracking-[.16em] text-[#8b7c6d]">Coming soon</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-[#251e19] px-6 py-16 text-[#f6f0e6] sm:px-8 sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[.24em] text-[#d6a18c]">One Spoon, Endless Ways.</p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl">Made to bring more to the table.</h2>
+        <section className={`${styles.chapter} ${styles.imageFirst} ${styles.table}`} aria-labelledby="craft-table">
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Chapter 04</p>
+            <h2 id="craft-table">Made for Your Table</h2>
+            <p className={styles.description}>
+              Stir a spoonful of San San chili sauce into a bowl of warm noodles, spoon it over eggs, or finish a plate of roasted vegetables.
+            </p>
           </div>
-          <Link href="/shop" className="inline-flex min-h-12 items-center justify-center self-start border border-[#f6f0e6] px-7 text-sm transition-colors hover:bg-[#f6f0e6] hover:text-[#251e19]">Explore Our Sauces →</Link>
-        </div>
-      </section>
-    </main>
+          <Image className={styles.photo} src="/craft/noodles.jpg" alt="A steaming bowl of noodles finished with a spoonful of San San green chili sauce" width={767} height={230} unoptimized />
+        </section>
+      </div>
+
+      <p className={styles.closing}>One Spoon, Endless Ways.</p>
+    </article>
   );
 }

@@ -1,0 +1,196 @@
+.craft {
+  --cream: #f7f0e5;
+  --olive: #4c5125;
+  --rule: #c4b396;
+  background: var(--cream);
+  color: #211b15;
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.intro {
+  padding: clamp(3rem, 6vw, 5.75rem) 1.5rem clamp(2.5rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--olive);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+
+.intro .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.875rem, 2vw, 1.75rem);
+}
+
+.intro .eyebrow::before,
+.intro .eyebrow::after {
+  width: clamp(2rem, 6vw, 5rem);
+  height: 1px;
+  background: var(--rule);
+  content: "";
+}
+
+.intro h1 {
+  margin-top: .7rem;
+  font-size: clamp(2.65rem, 6.5vw, 6.5rem);
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.chapters {
+  display: grid;
+  max-width: 100rem;
+  margin-inline: auto;
+  gap: 1rem;
+}
+
+.chapter {
+  display: grid;
+  align-items: stretch;
+}
+
+.heading,
+.blend {
+  align-self: center;
+  padding: 1.75rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.heading h2 {
+  margin-top: .6rem;
+  font-size: clamp(1.95rem, 3.1vw, 3.5rem);
+  letter-spacing: -.025em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: .85rem;
+  font-size: clamp(1rem, 1.42vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.blend {
+  font-size: clamp(.975rem, 1.25vw, 1.16rem);
+  line-height: 1.5;
+}
+
+.blend ul {
+  margin-top: .6rem;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+}
+
+.blend li + li {
+  margin-top: .25rem;
+}
+
+.blend li::marker {
+  color: var(--olive);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.closing {
+  padding: clamp(3rem, 6vw, 6rem) 1.5rem;
+  color: var(--olive);
+  text-align: center;
+  font-size: clamp(1.85rem, 4vw, 3.75rem);
+  font-style: italic;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (width >= 760px) {
+  .process {
+    grid-template-columns: 60% 40%;
+  }
+
+  .ingredients {
+    grid-template-columns: 34% 66%;
+  }
+
+  .table {
+    grid-template-columns: 50% 50%;
+  }
+
+  .photo {
+    height: 100%;
+    min-height: 15rem;
+  }
+
+  .imageFirst .photo {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .imageFirst .heading {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+@media (760px <= width < 1100px) {
+  .chilies {
+    grid-template-columns: 45% 55%;
+  }
+
+  .chilies .photo {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+}
+
+@media (width >= 1100px) {
+  .chilies {
+    grid-template-columns: 27% 26% 47%;
+  }
+
+  .chilies .heading {
+    padding-inline-end: 1.5rem;
+  }
+
+  .blend {
+    border-inline-start: 1px solid var(--rule);
+    padding: .2rem clamp(1rem, 2vw, 2rem);
+  }
+
+  .photo {
+    min-height: 16rem;
+  }
+}
+
+@media (width < 760px) {
+  .chapters {
+    gap: 1.5rem;
+  }
+
+  .heading {
+    padding-block: 1rem 1.35rem;
+  }
+
+  .blend {
+    padding-block: 0 1.5rem;
+  }
+}
+
+@media (width >= 760px) {
+  .chilies .photo,
+  .ingredients .photo {
+    align-self: center;
+    height: auto;
+    min-height: 0;
+  }
+}
