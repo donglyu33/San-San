@@ -293,3 +293,28 @@ a:focus-visible { outline:2px solid #a43d2c; outline-offset:5px; }
   .reference-home .recipe-photo:last-child { grid-column:auto; }
   .reference-home .recipe-photo span { left:12px; right:12px; bottom:14px; font-size:16px; }
 }
+
+/* Chongqing nights: shared storefront navigation and footer. */
+.night-header{position:relative;z-index:30;background:#21101c;color:#f7ead5;border-bottom:1px solid #f7ead51a}
+.night-nav{max-width:1600px;min-height:82px;margin:auto;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.night-logo{font-family:var(--font-fraunces),Georgia,serif;font-size:2rem;font-style:italic;font-weight:800;letter-spacing:-.075em;white-space:nowrap;display:inline-flex;align-items:center;gap:14px}
+.night-logo svg{color:#ff854c}
+.night-desktop-nav,.night-actions{display:flex;align-items:center;gap:30px;font-size:.95rem}
+.night-desktop-nav{margin-left:auto;font-family:var(--font-fraunces),Georgia,serif}
+.night-actions{font-size:.875rem}
+.night-cart{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.night-header a:hover,.night-footer a:hover{color:#ff9b6a}
+.night-mobile-nav{display:none}
+.night-footer{background:#21101c;color:#f7ead5;padding:46px 5% 24px}
+.night-footer-grid{max-width:1440px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.night-footer-grid p{font-size:.875rem;margin-top:10px}
+.night-footer-slogan{font-family:var(--font-fraunces),Georgia,serif;font-style:italic;font-size:1rem!important}
+.night-footer-grid nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:.95rem}
+.night-footer-grid nav a{min-height:36px;display:inline-flex;align-items:center}
+.night-footer-grid .night-social{flex-direction:row;gap:12px;flex-wrap:wrap}
+.night-social a{justify-content:center;width:44px;height:44px}
+.night-social img{filter:brightness(0) invert(1)}
+.night-footer-bottom{max-width:1440px;margin:30px auto 0;padding-top:22px;border-top:1px solid #80624e;display:flex;justify-content:space-between;gap:20px;font-size:.875rem;color:#d2bcaa}
+.skip-link{position:fixed;top:-100px;left:16px;z-index:100;padding:12px 22px;background:#f7ead5;color:#21101c}
+.skip-link:focus{top:12px}
+@media(max-width:850px){.night-desktop-nav{display:none}.night-nav{min-height:76px;padding-block:12px}.night-mobile-nav{display:flex;justify-content:space-between;gap:12px;padding:0 5% 14px;font-size:.875rem}.night-mobile-nav a{display:flex;align-items:center;min-height:44px}.night-orders{display:none}.night-footer-grid{grid-template-columns:1fr 1fr;gap:32px}.night-footer-grid>div:first-child{grid-column:1/-1}.night-footer-bottom{flex-wrap:wrap}.night-actions{gap:10px}.night-logo{font-size:1.8rem}}
