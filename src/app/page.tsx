@@ -36,8 +36,11 @@ export default function HomePage() {
       <div className={styles.threeGrid} tabIndex={0} role="group" aria-label="Serving ideas; swipe to browse">{ideas.map(idea => <Link key={idea.id} href={`/recipes#${idea.id}`} className={styles.foodCard}><div className={styles.foodPhoto}><Image src={idea.image} alt={idea.title} fill sizes="(max-width: 700px) 90vw, 30vw" /></div><h3>{idea.action}</h3></Link>)}</div>
     </section>
     <section className={`${styles.section} ${styles.story}`} aria-labelledby="story-title">
-      <div className={styles.storyPhoto}><Image src="/craft/pounded-and-charred.jpg" alt="Charred peppers prepared for layered chili flavor" fill sizes="(max-width: 700px) 90vw, 50vw" /></div>
-      <div className={styles.storyCopy}><p className={styles.eyebrow}>Our story</p><h2 id="story-title">From Chongqing,<br />with curiosity.</h2><p>It started with two bowls, a father’s lesson, and a simple invitation: taste first. Today, that curiosity brings the flavors of our family kitchen to yours.</p><Link href="/story" className={styles.textLink}>Our story</Link></div>
+      <div className={styles.storyVisual}>
+        <div className={styles.storyPhoto}><Image src="/editorial/story-pepper-preparation.webp" alt="Hands tending blistered green peppers in a warm, rustic kitchen" fill sizes="(max-width: 700px) 85vw, 45vw" /></div>
+        <div className={styles.storyInset}><Image src="/editorial/story-chongqing-alley.webp" alt="A lantern-lit stone staircase in an old Chongqing alley" fill sizes="(max-width: 700px) 28vw, 15vw" /></div>
+      </div>
+      <div className={styles.storyCopy}><h2 id="story-title">From Chongqing,<br />with curiosity.</h2><p>A family lesson in flavor. A new way to make it your own.</p><Link href="/story" className={styles.textLink}>Our story</Link></div>
     </section>
     <section className={`${styles.section} ${styles.dark} ${styles.craft}`} aria-labelledby="craft-title">
       <h2 id="craft-title">Flavor, layer by layer.</h2>
