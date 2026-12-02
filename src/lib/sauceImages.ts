@@ -1,6 +1,8 @@
 import { PRODUCTS, canonicalProductName } from "./productNames";
 
 const sauceImages: Record<string, string> = {
+  [PRODUCTS.green.name]: "/editorial/charred-relish-duo.webp",
+  [PRODUCTS.red.name]: "/editorial/charred-relish-duo.webp",
   "Soul Chili Oil": "/editorial/soul-jar-approved-v3.webp",
   "Smoky Green Chili": "/editorial/green-jar-approved-v3.webp",
   "Slow-Simmered Beef Chili": "/editorial/beef-jar-approved-v3.webp",
@@ -31,6 +33,7 @@ export function displaySauce(name: string, description: string) {
   }
   const canonical = canonicalProductName(name);
   if (canonical === PRODUCTS.beef.name) return { name: canonical, description: PRODUCTS.beef.description };
+  if (canonical === PRODUCTS.red.name) return { name: canonical, description: PRODUCTS.red.description };
   if (canonical === PRODUCTS.green.name) return { name: canonical, description: PRODUCTS.green.description };
   return { name: canonical, description };
 }

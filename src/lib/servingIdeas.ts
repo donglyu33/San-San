@@ -3,13 +3,13 @@ export const HOMEPAGE_SERVING_IDEAS = [
     id: "fish",
     name: "Fish",
     image: "/serving/green-pepper-fish.png",
-    description: "Spoon Smoky Green Chili over cooked fish for a bright, savory finish.",
+    description: "Spoon Charred Green Chili Relish over cooked fish for a bright, savory finish.",
   },
   {
     id: "beef",
     name: "Beef",
     image: "/serving/green-pepper-beef.png",
-    description: "Finish sliced beef with Smoky Green Chili for roasted chili flavor and a little extra richness.",
+    description: "Finish sliced beef with Charred Green Chili Relish for roasted chili flavor and a little extra richness.",
   },
   {
     id: "eggs-toast",

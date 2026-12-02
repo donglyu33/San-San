@@ -11,9 +11,10 @@ type Props = {
   priceCents: number;
   imageUrl?: string | null;
   imageFit?: "cover" | "contain";
+  imageCrop?: "left" | "right";
 };
 
-export function MenuItemCard({ id, name, description, priceCents, imageUrl, imageFit = "cover" }: Props) {
+export function MenuItemCard({ id, name, description, priceCents, imageUrl, imageFit = "cover", imageCrop }: Props) {
   const { addItem } = useCart();
   const [justAdded, setJustAdded] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -32,8 +33,10 @@ export function MenuItemCard({ id, name, description, priceCents, imageUrl, imag
     <div className="group flex flex-col justify-between overflow-hidden border border-brand-light bg-background transition hover:border-foreground/30">
       {images.length > 0 && (
         <div>
+          <div className={imageCrop ? "relish-shop-photo" : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element -- arbitrary admin-supplied URLs */}
-          <img src={images[selectedImage] || images[0]} alt={selectedImage === 0 ? name : `${name} serving suggestion`} className={`w-full ${imageFit === "contain" ? "aspect-square object-contain" : "aspect-[4/3] object-cover"}`} loading="lazy" />
+          <img src={images[selectedImage] || images[0]} alt={selectedImage === 0 ? name : `${name} serving suggestion`} className={imageCrop ? undefined : `w-full ${imageFit === "contain" ? "aspect-square object-contain" : "aspect-[4/3] object-cover"}`} loading="lazy" style={imageCrop ? { left: imageCrop === "right" ? "-100%" : "0" } : undefined} />
+          </div>
           {images.length > 1 && (
             <div className="flex gap-2 px-4 pt-3" role="group" aria-label={`${name} product photos`}>
               {images.map((src, index) => (
